@@ -152,6 +152,9 @@ const listingHtml = withRootMarkup(
 const listingDirectory = path.join(distDirectory, "blogs");
 await mkdir(listingDirectory, { recursive: true });
 await writeFile(path.join(listingDirectory, "index.html"), listingHtml);
+const singularListingDirectory = path.join(distDirectory, "blog");
+await mkdir(singularListingDirectory, { recursive: true });
+await writeFile(path.join(singularListingDirectory, "index.html"), listingHtml);
 
 for (const blog of result.data) {
   if (

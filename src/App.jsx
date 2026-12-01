@@ -122,6 +122,7 @@ const App = () => {
           <Route path="/recommendations" element={<RecommendationResults />} />
           <Route path="/SuggestedUniversity" element={<SuggestedUniversity />} />
           <Route path="/blogs" element={<BlogPage />} />
+          <Route path="/blog" element={<BlogPage />} />
           {/* <Route path="/blog/:slug" element={<Blogdetail />} /> */}
           <Route path="/web-stories" element={<WebStoriesSection />} />
           <Route path="/web-stories/:slug" element={<WebStoryDetail />} />
