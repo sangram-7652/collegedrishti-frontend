@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 
 import { Link, useParams } from "react-router-dom";
 
-
 import api from "../api/axios";
 
 import Header from "../pages/Header";
@@ -72,14 +71,12 @@ const RecentBlogsSection = ({ recentBlogs }) => {
               slidesPerView: 3,
             },
           }}
-          className="recent-blog-swiper pb-14"
-        >
+          className="recent-blog-swiper pb-14">
           {recentBlogs.map((item) => (
             <SwiperSlide key={item.id}>
               <Link
                 to={`/blog/${item.slug}`}
-                className="block overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md"
-              >
+                className="block overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md">
                 <img
                   src={item.image}
                   alt={item.title}
@@ -94,8 +91,7 @@ const RecentBlogsSection = ({ recentBlogs }) => {
                   <div className="mt-2">
                     <button
                       type="button"
-                      className="text-sm font-semibold text-blue-600 hover:text-blue-800 cursor-pointer"
-                    >
+                      className="text-sm font-semibold text-blue-600 hover:text-blue-800 cursor-pointer">
                       Read More →
                     </button>
                   </div>
@@ -142,8 +138,6 @@ const BlogDetail = () => {
       })
       .finally(() => setLoading(false));
   }, [slug]);
-
-
 
   // Generate IDs After Render
   useEffect(() => {
@@ -271,7 +265,6 @@ const BlogDetail = () => {
     });
   }, [slug]);
 
-
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white">
@@ -286,18 +279,16 @@ const BlogDetail = () => {
 
   if (!blog) return <p className="text-center py-20">Blog not found</p>;
 
-
-
   return (
     <>
       <SEO
-  type="blog"
-  title={blog.title}
-  description={blog.meta_dis?.replace(/<[^>]*>/g, "")}
-  keywords={blog.tags?.replace(/\n/g, ",")}
-  canonical={`https://collegedrishti.com/blog/${blog.slug}`}
-  image={blog.image}
-/>
+        type="blog"
+        title={blog.title}
+        description={blog.meta_dis?.replace(/<[^>]*>/g, "")}
+        keywords={blog.tags?.replace(/\n/g, ",")}
+        canonical={`https://collegedrishti.com/blog/${blog.slug}`}
+        image={blog.image}
+      />
       <div className="flex flex-col min-h-screen bg-white">
         {/* Desktop Header */}
         <div className="hidden md:block">
@@ -310,7 +301,7 @@ const BlogDetail = () => {
         </div>
 
         {/* Main */}
-        <main className="flex-grow w-full bg-white py-6 md:py-10">
+        <main className="grow w-full bg-white py-6 md:py-10">
           <div className="max-w-8xl mx-auto px-4 sm:px-6 md:px-10 lg:px-12 flex flex-col lg:flex-row gap-10">
             {/* Left Content */}
             <div className="w-full lg:w-2/3">
