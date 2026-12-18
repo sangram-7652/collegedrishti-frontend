@@ -236,8 +236,8 @@ const Footer = () => {
                 },
                 {
                   icon: li,
-                  link: "https://www.linkedin.com/",
-                  alt: "linkedin",
+                  link: "https://in.linkedin.com/company/collegedrishtiofficial",
+                  alt: "College Drishti on LinkedIn",
                 },
                 {
                   icon: ig,
@@ -294,7 +294,8 @@ const Footer = () => {
             </h3>
 
             <p className="text-gray-500 text-sm">
-              Empowering learners with future-ready education.
+              Explore universities and courses, compare fees, and get guidance
+              for your next education step.
             </p>
           </div>
 

@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { buildBlogStructuredData, prepareBlogContent } from "../src/utils/blogSeo.js";
 
 const apiBaseUrl = "https://api.collegedrishti.com/api";
 const siteUrl = "https://collegedrishti.com";
@@ -171,27 +172,8 @@ for (const blog of result.data) {
   const publishedDate = blog.created_at
     ? String(blog.created_at).slice(0, 10)
     : undefined;
-  const author = {
-    "@type": "Organization",
-    name: "College Drishti",
-    url: siteUrl,
-  };
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: title,
-    description,
-    mainEntityOfPage: canonical,
-    author,
-    publisher: {
-      "@type": "Organization",
-      name: "College Drishti",
-      url: siteUrl,
-      logo: `${siteUrl}/logo.png`,
-    },
-    ...(publishedDate ? { datePublished: publishedDate } : {}),
-    ...(image ? { image: [image] } : {}),
-  };
+  const preparedContent = prepareBlogContent(blog.content || "");
+  const structuredData = buildBlogStructuredData(blog, canonical, preparedContent.faqs);
   const tags = [
     `<title>${escapeHtml(title)} | College Drishti</title>`,
     metaTag("name", "description", description),
@@ -227,7 +209,7 @@ for (const blog of result.data) {
       ${blog.meta_dis ? `<div class="blog-description">${blog.meta_dis}</div>` : ""}
       ${blog.table_con ? `<nav aria-label="Table of contents"><h2>Table of Contents</h2>${blog.table_con}</nav>` : ""}
     </header>
-    ${blog.content ? `<div class="blog-content">${blog.content}</div>` : ""}
+    ${preparedContent.html ? `<div class="blog-content">${preparedContent.html}</div>` : ""}
   </article>
 </main>`;
   const html = withRootMarkup(
@@ -235,7 +217,7 @@ for (const blog of result.data) {
       .replace(/<title>.*?<\/title>/is, "")
       .replace(
         "</head>",
-        `    ${tags}\n    <script type="application/ld+json">${jsonLd(structuredData)}</script>\n  </head>`,
+        `    ${tags}\n    <script id="blog-structured-data" type="application/ld+json">${jsonLd(structuredData)}</script>\n  </head>`,
       ),
     articleMarkup,
   );

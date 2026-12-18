@@ -269,7 +269,7 @@ const About = () => {
           </p>
 
           <Link
-            to="/contact-us"
+            to="/ContactUs"
             className="inline-block bg-blue-700 hover:bg-blue-800 text-white px-8 py-3 rounded-lg font-semibold"
           >
             Contact Us

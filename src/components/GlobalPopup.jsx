@@ -86,26 +86,39 @@ const GlobalPopup = () => {
 
           <form onSubmit={handleSubmit} className="space-y-3">
             <input
+              id="counseling-name"
+              name="name"
               type="text"
+              autoComplete="name"
               placeholder="Full Name"
               required
               className="w-full border border-gray-300 p-2 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
 
             <input
+              id="counseling-phone"
+              name="phone"
               type="tel"
+              autoComplete="tel"
               placeholder="Phone Number"
               required
               className="w-full border border-gray-300 p-2 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
 
             <input
+              id="counseling-email"
+              name="email"
               type="email"
+              autoComplete="email"
               placeholder="Email Address"
               className="w-full border border-gray-300 p-2 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
 
-             <select className="w-full border border-gray-300 p-2 rounded-lg">
+             <select
+              id="counseling-course"
+              name="course"
+              className="w-full border border-gray-300 p-2 rounded-lg"
+            >
               <option value="">Select Course</option>
 
                {courses.flatMap((course) =>
@@ -117,7 +130,12 @@ const GlobalPopup = () => {
                 )}
             </select>
 
-            <select className="w-full border border-gray-300 p-2 rounded-lg">
+            <select
+              id="counseling-state"
+              name="state"
+              autoComplete="address-level1"
+              className="w-full border border-gray-300 p-2 rounded-lg"
+            >
               <option value="">Select State</option>
 
               <option value="Andhra Pradesh">Andhra Pradesh</option>
@@ -164,7 +182,11 @@ const GlobalPopup = () => {
               <option value="Puducherry">Puducherry</option>
             </select>
 
-            <select className="w-full border border-gray-300 p-2 rounded-lg">
+            <select
+              id="counseling-preferred-mode"
+              name="preferredMode"
+              className="w-full border border-gray-300 p-2 rounded-lg"
+            >
               <option>Preferred Mode</option>
               <option>Online</option>
               <option>Distance</option>

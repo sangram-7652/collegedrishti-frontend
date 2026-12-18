@@ -9,18 +9,17 @@ import Footer from "../components/Footer";
 import MobileFooterNav from "../components/MobileFooterNav";
 import LeadForm from "../components/LeadForm";
 import SEO from "../components/SEO";
+import { connectTableOfContents } from "../utils/tableOfContents";
 
 import api from "../api/axios";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL.replace(/\/$/, "");
 
-const slugify = (text) => {
-  return text
-    ?.toLowerCase()
-    .replace(/\u00A0/g, "")
-    .replace(/[^\w\s-]/gi, "")
-    .trim()
-    .replace(/\s+/g, "-");
+const decodeHtml = (value) => {
+  if (!value || typeof document === "undefined") return value || "";
+  const textarea = document.createElement("textarea");
+  textarea.innerHTML = value;
+  return textarea.value;
 };
 
 const SpecializationDetails = () => {
@@ -51,81 +50,11 @@ const SpecializationDetails = () => {
       });
   }, [slug]);
 
-  // GENERATE IDS
+  // Connect the table of contents to the headings in the loaded page content.
   useEffect(() => {
     if (!data) return;
-
-    const timer = setTimeout(() => {
-      const content = document.querySelector(".specialization-content");
-
-      if (!content) return;
-
-      const headings = content.querySelectorAll("h1,h2,h3,h4,h5,h6");
-
-      headings.forEach((heading, index) => {
-        const text = heading.textContent;
-
-        if (!text) return;
-
-        const cleanText = text.replace(/\u00A0/g, "").trim();
-
-        const finalId = slugify(cleanText);
-
-        heading.id = finalId || `section-${index}`;
-      });
-    }, 500);
-
-    return () => clearTimeout(timer);
+    connectTableOfContents(".toc-content", ".specialization-content");
   }, [data]);
-
-  // TOC SCROLL
-  useEffect(() => {
-    const handleClick = (e) => {
-      const link = e.target.closest('.toc-content a[href^="#"]');
-
-      if (!link) return;
-
-      e.preventDefault();
-
-      const href = link.getAttribute("href");
-
-      if (!href) return;
-
-      const id = href
-        .replace("#", "")
-        .replace(/\u00A0/g, "")
-        .trim()
-        .toLowerCase()
-        .replace(/[^\w\s-]/gi, "")
-        .replace(/\s+/g, "-");
-
-      const element = document.querySelector(
-        `.specialization-content #${CSS.escape(id)}`,
-      );
-
-      if (element) {
-        element.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-
-        setTimeout(() => {
-          window.scrollBy({
-            top: -100,
-            behavior: "instant",
-          });
-        }, 300);
-
-        window.history.replaceState(null, "", href);
-      }
-    };
-
-    document.addEventListener("click", handleClick);
-
-    return () => {
-      document.removeEventListener("click", handleClick);
-    };
-  }, []);
 
   // HASH SCROLL
   useEffect(() => {
@@ -295,7 +224,7 @@ const SpecializationDetails = () => {
                 <div
                   className="toc-content [&_a]:text-blue-600 [&_a]:underline [&_a]:cursor-pointer"
                   dangerouslySetInnerHTML={{
-                    __html: data.table_con,
+                    __html: decodeHtml(data.table_con),
                   }}
                 />
               </div>

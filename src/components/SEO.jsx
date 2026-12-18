@@ -3,6 +3,7 @@
 import { Helmet } from 'react-helmet-async'
 import { useParams } from 'react-router-dom'
 import { seoMeta, SITE_URL } from '../data/seoMeta'
+import { buildBlogStructuredData, prepareBlogContent } from '../utils/blogSeo'
 /**
  * Create a case-insensitive lookup once.
  *
@@ -78,7 +79,8 @@ export default function SEO ({
   canonical: pageCanonical,
   fallbackTitle = 'College Drishti',
   fallbackDescription = '',
-  image
+  image,
+  blogData
 }) {
   const { slug } = useParams()
 
@@ -121,6 +123,9 @@ export default function SEO ({
   const description = pageDescription || entry.description || fallbackDescription
 
   const seoImage = entry.image || image
+  const blogSchema = type === 'blog' && blogData && url
+    ? buildBlogStructuredData(blogData, url, prepareBlogContent(blogData.content || '').faqs)
+    : null
 
   return (
     <Helmet>
@@ -165,6 +170,12 @@ export default function SEO ({
       {description && <meta name='twitter:description' content={description} />}
 
       {seoImage && <meta name='twitter:image' content={seoImage} />}
+
+      {blogSchema && (
+        <script id='blog-structured-data' type='application/ld+json'>
+          {JSON.stringify(blogSchema).replace(/</g, '\\u003c')}
+        </script>
+      )}
     </Helmet>
   )
 }

@@ -14,19 +14,12 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import SEO from "../components/SEO";
+import { prepareBlogContent } from "../utils/blogSeo";
+import { connectTableOfContents } from "../utils/tableOfContents";
 
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-
-const slugify = (text) => {
-  return text
-    ?.toLowerCase()
-    .replace(/\u00A0/g, "")
-    .replace(/[^\w\s-]/gi, "")
-    .trim()
-    .replace(/\s+/g, "-");
-};
 
 function decodeHtml(html) {
   if (!html) return "";
@@ -139,81 +132,11 @@ const BlogDetail = () => {
       .finally(() => setLoading(false));
   }, [slug]);
 
-  // Generate IDs After Render
+  // Connect the table of contents to the headings in the loaded article.
   useEffect(() => {
     if (!blog) return;
-
-    const timer = setTimeout(() => {
-      const content = document.querySelector(".blog-content");
-
-      if (!content) return;
-
-      const headings = content.querySelectorAll("h1, h2, h3, h4, h5, h6");
-
-      headings.forEach((heading, index) => {
-        const text = heading.textContent;
-
-        if (!text) return;
-
-        const cleanText = text.replace(/\u00A0/g, "").trim();
-
-        const finalId = slugify(cleanText);
-
-        heading.id = finalId || `section-${index}`;
-      });
-    }, 500);
-
-    return () => clearTimeout(timer);
+    connectTableOfContents(".toc-content", ".blog-content");
   }, [blog]);
-
-  // TOC Smooth Scroll
-  useEffect(() => {
-    const handleClick = (e) => {
-      const link = e.target.closest('.toc-content a[href^="#"]');
-
-      if (!link) return;
-
-      e.preventDefault();
-
-      const href = link.getAttribute("href");
-
-      if (!href) return;
-
-      const id = href
-        .replace("#", "")
-        .replace(/\u00A0/g, "")
-        .trim()
-        .toLowerCase()
-        .replace(/[^\w\s-]/gi, "")
-        .replace(/\s+/g, "-");
-
-      const element = document.querySelector(
-        `.blog-content #${CSS.escape(id)}`,
-      );
-
-      if (element) {
-        element.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-
-        setTimeout(() => {
-          window.scrollBy({
-            top: -100,
-            behavior: "instant",
-          });
-        }, 300);
-
-        window.history.replaceState(null, "", href);
-      }
-    };
-
-    document.addEventListener("click", handleClick);
-
-    return () => {
-      document.removeEventListener("click", handleClick);
-    };
-  }, []);
 
   // Scroll To Hash On Load
   useEffect(() => {
@@ -279,6 +202,8 @@ const BlogDetail = () => {
 
   if (!blog) return <p className="text-center py-20">Blog not found</p>;
 
+  const blogContent = prepareBlogContent(blog.content || "");
+
   return (
     <>
       <SEO
@@ -288,6 +213,7 @@ const BlogDetail = () => {
         keywords={blog.tags?.replace(/\n/g, ",")}
         canonical={`https://collegedrishti.com/blog/${blog.slug}`}
         image={blog.image}
+        blogData={blog}
       />
       <div className="flex flex-col min-h-screen bg-white">
         {/* Desktop Header */}
@@ -363,7 +289,7 @@ const BlogDetail = () => {
                   suppressHydrationWarning={true}
                   className="course-content blog-content mt-8 md:mt-10"
                   dangerouslySetInnerHTML={{
-                    __html: blog.content
+                    __html: blogContent.html
                       .replace(/<table/g, '<div class="table-wrapper"><table')
                       .replace(/<\/table>/g, "</table></div>"),
                   }}

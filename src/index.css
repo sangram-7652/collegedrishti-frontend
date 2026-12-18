@@ -242,6 +242,34 @@ footer {
   margin: 12px 0;
 }
 
+.blog-content .blog-faq {
+  margin: 2rem 0;
+}
+
+.blog-content .blog-faq-item {
+  margin: 0.75rem 0;
+  border: 1px solid #dbe3ec;
+  border-radius: 0.75rem;
+  background: #fff;
+  overflow: hidden;
+}
+
+.blog-content .blog-faq-item summary {
+  padding: 1rem 1.25rem;
+  color: #0b3c5d;
+  font-weight: 600;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.blog-content .blog-faq-item[open] summary {
+  border-bottom: 1px solid #dbe3ec;
+}
+
+.blog-content .blog-faq-answer {
+  padding: 0.75rem 1.25rem;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
