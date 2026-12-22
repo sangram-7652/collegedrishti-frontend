@@ -1,6 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { getCoursesWithSubCourses } from "../api/courseCache";
+import React from "react";
+import { Link } from "react-router-dom";
 
 import fb from "../assets/facebook.svg";
 import yt from "../assets/youtube.svg";
@@ -8,40 +7,16 @@ import ig from "../assets/instagram.svg";
 import li from "../assets/linkedin.svg";
 
 const Footer = () => {
-  const navigate = useNavigate();
-
-  const [courseData, setCourseData] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  /* ================= FETCH ================= */
-
-  useEffect(() => {
-    const fetchCourses = async () => {
-      try {
-        setCourseData(await getCoursesWithSubCourses());
-      } catch (err) {
-        console.error("Footer courses fetch error:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCourses();
-  }, []);
-
-  /* ================= COURSES ================= */
-
-  const popularSubCourses = useMemo(() => {
-    return courseData
-      .flatMap((course) =>
-        (course.sub_courses || []).map((sub) => ({
-          id: sub.id,
-          name: sub.sub_name,
-          slug: sub.slug,
-        }))
-      )
-      .slice(0, 8);
-  }, [courseData]);
+  const popularCourses = [
+    { name: "Online MCA", url: "https://collegedrishti.com/course/online-mca" },
+    { name: "Online MA", url: "https://collegedrishti.com/course/MA" },
+    { name: "Online M.com", url: "https://collegedrishti.com/course/M.com" },
+    { name: "Online M.Sc", url: "https://collegedrishti.com/course/M.Sc" },
+    { name: "Online M.Des", url: "https://collegedrishti.com/course/M.Des" },
+    { name: "Online MBA", url: "https://collegedrishti.com/course/mba" },
+    { name: "Online One Year MBA", url: "https://collegedrishti.com/course/one-year-mba" },
+    { name: "Online Dual MBA", url: "https://collegedrishti.com/course/dual-mba" },
+  ];
 
   /* ================= UI ================= */
 
@@ -74,67 +49,22 @@ const Footer = () => {
             </h5>
 
             <ul className="space-y-3">
-              {loading && (
-                <li className="text-gray-500 text-sm">
-                  Loading...
-                </li>
-              )}
-
-              {!loading &&
-                popularSubCourses.map((sub) => (
-                  <li
-                    key={sub.id}
-                    onClick={() =>
-                      navigate(`/course/${sub.slug}`)
-                    }
-                    className="
+              {popularCourses.map((course) => (
+                  <li key={course.name}>
+                    <Link
+                      to={course.url}
+                      className="
                       text-gray-400
                       text-sm
-                      cursor-pointer
                       hover:text-white
                       transition-all
                       duration-300
                       hover:translate-x-1
                     "
-                  >
-                    {sub.name}
+                    >
+                      {course.name}
+                    </Link>
                   </li>
-                ))}
-            </ul>
-          </div>
-
-          {/* ================= CATEGORIES ================= */}
-
-          <div>
-            <h5 className="text-lg font-bold mb-5 text-white">
-              Popular Categories
-            </h5>
-
-            <ul className="space-y-3">
-              {[
-                "Technology",
-                "IT & Software",
-                "Art & Design",
-                "Marketing",
-                "Finance",
-                "PG Courses",
-                "Diploma",
-                "Business Analyst",
-              ].map((item, index) => (
-                <li
-                  key={index}
-                  className="
-                    text-gray-400
-                    text-sm
-                    cursor-pointer
-                    hover:text-white
-                    transition-all
-                    duration-300
-                    hover:translate-x-1
-                  "
-                >
-                  {item}
-                </li>
               ))}
             </ul>
           </div>
@@ -189,12 +119,13 @@ const Footer = () => {
                 </li>
               ))}
 
-              <li className="text-gray-400 text-sm hover:text-white transition cursor-pointer">
-                Careers
-              </li>
-
-              <li className="text-gray-400 text-sm hover:text-white transition cursor-pointer">
-                Customer Support
+              <li>
+                <Link
+                  to="https://collegedrishti.com/about-us"
+                  className="text-gray-400 text-sm hover:text-white transition"
+                >
+                  Customer Support
+                </Link>
               </li>
             </ul>
           </div>
